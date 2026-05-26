@@ -1,0 +1,12 @@
+diff --git a/node_modules/@wot-ui/ui/components/wd-config-provider/types.ts b/node_modules/@wot-ui/ui/components/wd-config-provider/types.ts
+index 4117ff3..bb0a124 100644
+--- a/node_modules/@wot-ui/ui/components/wd-config-provider/types.ts
++++ b/node_modules/@wot-ui/ui/components/wd-config-provider/types.ts
+@@ -19,6 +19,7 @@ export const configProviderProps = {
+ export type ConfigProviderProps = ExtractPropTypes<typeof configProviderProps>
+ 
+ export type ConfigProviderProvide = {
++  theme: ComputedRef<string>
+   themeStyle: ComputedRef<string>
+ }
+ 

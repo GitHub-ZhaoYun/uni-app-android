@@ -1,0 +1,238 @@
+@import '@/styles/breeding-tokens.scss';
+
+/* ── 按压反馈（150–300ms 微交互，仅用 opacity/transform） ── */
+.bp-press {
+	opacity: 0.72;
+}
+
+.bp-press-light {
+	opacity: 0.88;
+}
+
+.bp-press-card {
+	opacity: 0.94;
+	transform: scale(0.995);
+}
+
+/* ── 页面标题区（Tab 主页面） ── */
+.bp-page-header {
+	padding: $space-md $space-lg $space-sm;
+	background: $color-bg-page;
+	box-sizing: border-box;
+}
+
+.bp-page-title {
+	display: block;
+	font-size: $font-h1;
+	font-weight: 700;
+	color: $color-text-primary;
+	line-height: 1.25;
+}
+
+.bp-page-subtitle {
+	display: block;
+	margin-top: $space-xs;
+	font-size: $font-caption;
+	color: $color-text-secondary;
+	line-height: 1.45;
+}
+
+/* ── 列表容器 ── */
+.bp-list {
+	display: flex;
+	flex-direction: column;
+	gap: $space-sm;
+	padding: $space-md $space-lg;
+	box-sizing: border-box;
+}
+
+.bp-list--inset {
+	padding-top: 0;
+}
+
+/* 可点击列表项：触控 ≥88rpx */
+.bp-list-item--tap {
+	min-height: $touch-min;
+	transition: opacity $duration-tap $ease-out;
+}
+
+.bp-list-item__main {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4rpx;
+}
+
+.bp-list-item__title {
+	font-size: $font-body;
+	font-weight: 600;
+	color: $color-text-primary;
+	line-height: 1.4;
+}
+
+.bp-list-item__title--lg {
+	font-size: 32rpx;
+	font-weight: 700;
+}
+
+.bp-list-item__meta {
+	font-size: $font-caption;
+	color: $color-text-secondary;
+	line-height: 1.35;
+}
+
+.bp-list-item__meta--sm {
+	font-size: $font-micro;
+}
+
+.bp-list-item__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: $space-sm;
+}
+
+.bp-list-item__chevron {
+	flex-shrink: 0;
+	width: 32rpx;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* 图标底（快捷入口 / 母牛） */
+.bp-icon-box {
+	width: $size-quick-icon;
+	height: $size-quick-icon;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: $color-primary-light;
+	border-radius: $radius-quick;
+	flex-shrink: 0;
+}
+
+.bp-icon-box--sm {
+	width: 88rpx;
+	height: 88rpx;
+}
+
+/* ── 菜单行（我的页） ── */
+.bp-menu {
+	margin: $space-md $space-lg 0;
+	background: $color-surface;
+	border-radius: $radius-card;
+	border: 1rpx solid $color-border;
+	overflow: hidden;
+	box-shadow: $shadow-card;
+}
+
+.bp-menu-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: $touch-min;
+	padding: 0 $space-md;
+	font-size: $font-body;
+	color: $color-text-primary;
+	border-bottom: 1rpx solid $color-border;
+	box-sizing: border-box;
+	transition: background $duration-tap $ease-out;
+
+	&:last-child {
+		border-bottom: none;
+	}
+}
+
+/* ── 表单（可见标签 + 必填） ── */
+.bp-form {
+	padding: $space-md;
+}
+
+.bp-field {
+	margin-bottom: $space-lg;
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+}
+
+.bp-field__label {
+	display: block;
+	margin-bottom: $space-sm;
+	font-size: $font-body;
+	font-weight: 500;
+	color: $color-text-primary;
+	line-height: 1.4;
+}
+
+.bp-field__label--required::after {
+	content: ' *';
+	color: $color-danger;
+}
+
+.bp-field__hint {
+	display: block;
+	margin-top: $space-xs;
+	font-size: $font-micro;
+	color: $color-text-secondary;
+	line-height: 1.4;
+}
+
+/* ── 工具栏 ── */
+.bp-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: $space-sm;
+	padding: 0 $space-lg $space-md;
+	box-sizing: border-box;
+}
+
+/* ── 区块标题 ── */
+.bp-section-title {
+	display: block;
+	margin-bottom: $space-sm;
+	font-size: $font-body;
+	font-weight: 700;
+	color: $color-text-primary;
+	line-height: 1.4;
+}
+
+.bp-section-desc {
+	display: block;
+	font-size: $font-caption;
+	color: $color-text-secondary;
+	line-height: 1.55;
+}
+
+/* ── 空状态容器 ── */
+.bp-empty-wrap {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 360rpx;
+	padding: $space-xl;
+}
+
+/* ── Tab 主页面布局 ── */
+.bp-tab-page {
+	min-height: 100vh;
+	background: $color-bg-page;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.bp-tab-page__scroll {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.bp-tab-page__foot {
+	width: 100%;
+	flex-shrink: 0;
+}

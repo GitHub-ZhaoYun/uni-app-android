@@ -1,0 +1,59 @@
+// Figma 375 → rpx (×2) + ui-ux-pro-max（8dp 间距、触控 ≥44px、语义色）
+
+$color-primary: #2e7d32;
+$color-primary-dark: #1b5e20;
+$color-primary-light: #e8f5e9;
+$color-bg-page: #f5f5f5;
+$color-surface: #ffffff;
+$color-border: #eeeeee;
+$color-text-primary: #212121;
+$color-text-secondary: #757575;
+$color-text-body: #424242;
+$color-danger: #f44336;
+$color-success: #2e7d32;
+$color-success-bg: #e8f5e9;
+$color-warning: #f57c00;
+$color-warning-bg: #fff3e0;
+$color-info: #1976d2;
+$color-info-bg: #e3f2fd;
+$color-inactive: #9e9e9e;
+
+$space-xs: 8rpx;
+$space-sm: 16rpx;
+$space-md: 24rpx;
+$space-lg: 32rpx;
+$space-xl: 40rpx;
+$space-page: $space-lg;
+$space-section: $space-lg;
+$space-card: $space-md;
+
+$radius-banner: 24rpx;
+$radius-card: 20rpx;
+$radius-thumb: 16rpx;
+$radius-quick: 16rpx;
+$radius-tag: 8rpx;
+$radius-pill: 999rpx;
+
+$shadow-card: 0 4rpx 24rpx rgba(0, 0, 0, 0.05);
+$shadow-tabbar: 0 -2rpx 16rpx rgba(0, 0, 0, 0.06);
+$shadow-fab: 0 8rpx 24rpx rgba(46, 125, 50, 0.35);
+
+$font-h1: 52rpx;
+$font-h2: 34rpx;
+$font-body: 26rpx;
+$font-caption: 22rpx;
+$font-stat: 40rpx;
+$font-banner-title: 34rpx;
+$font-banner-desc: 22rpx;
+$font-cta: 24rpx;
+$font-tab: 22rpx;
+$font-micro: 20rpx;
+
+$touch-min: 88rpx;
+$height-tabbar-base: 112rpx;
+$size-fab: 104rpx;
+$size-quick-icon: 96rpx;
+$size-bull-thumb: 128rpx;
+
+$ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+$duration-tap: 180ms;

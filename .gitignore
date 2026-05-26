@@ -1,0 +1,47 @@
+# --- Node / uni-app ---
+node_modules/
+unpackage/*
+!unpackage/res/
+unpackage/res/*
+!unpackage/res/icons/
+!unpackage/res/icons/**
+.hbuilderx/
+dist/
+.cache/
+*.local
+CLAUDE.md
+# --- Android：构建产物与缓存（体积大、可重建）---
+# 由 pack-android.ps1 / HBuilder 同步生成，appid 目录随 manifest 变化
+HBuilder-Integrate-AS/simpleDemo/src/main/assets/apps/
+HBuilder-Integrate-AS/**/build/
+HBuilder-Integrate-AS/.gradle/
+# 本机 SDK 路径，勿提交（每台机器不同）
+HBuilder-Integrate-AS/local.properties
+# Android 签名密码（勿提交）
+HBuilder-Integrate-AS/simpleDemo/keystore.properties
+# 自定义拷贝 APK 的目录（勿与 src/release 源码集混淆）
+HBuilder-Integrate-AS/simpleDemo/release/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# 本机 JDK 路径（供 scripts/pack-android.ps1 读取，每台机器不同）
+scripts/pack-android.java.home
+
+# Android 签名（勿提交）
+HBuilder-Integrate-AS/simpleDemo/build.jks
+HBuilder-Integrate-AS/simpleDemo/keystore.properties
+
+# --- Android Studio / IDE ---
+HBuilder-Integrate-AS/.idea/
+*.iml
+.idea/
+
+# --- 系统与杂项 ---
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp

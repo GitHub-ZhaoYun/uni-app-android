@@ -1,0 +1,113 @@
+apply plugin: 'com.android.application'
+
+// 与 uni-app 根目录 manifest.json 保持一致（appid / versionCode / versionName 只改 manifest.json）
+def uniManifestFile = file("${projectDir}/../../manifest.json")
+def uniVersionCode = 1
+def uniVersionName = "1.0"
+def uniAppId = ""
+if (uniManifestFile.exists()) {
+    def mf = new groovy.json.JsonSlurper().parseText(uniManifestFile.getText("UTF-8"))
+    uniVersionCode = mf.versionCode.toString().toInteger()
+    uniVersionName = mf.versionName.toString()
+    uniAppId = mf.appid != null ? mf.appid.toString() : ""
+}
+if (!uniAppId) {
+    throw new GradleException("Root manifest.json must contain non-empty \"appid\" (same file used for versionCode/versionName).")
+}
+
+def keystoreProps = new Properties()
+def keystorePropsFile = file('keystore.properties')
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+def storePass = keystoreProps.getProperty('storePassword', '')
+def keyPass = keystoreProps.getProperty('keyPassword', storePass)
+
+def generatedUniAssetsDir = file("$buildDir/generated/uni-assets")
+tasks.register("generateDcloudControl") {
+    outputs.file(new File(generatedUniAssetsDir, "data/dcloud_control.xml"))
+    doLast {
+        generatedUniAssetsDir.mkdirs()
+        def dataDir = new File(generatedUniAssetsDir, "data")
+        dataDir.mkdirs()
+        new File(dataDir, "dcloud_control.xml").text = """<hbuilder>
+<apps>
+    <app appid="${uniAppId}" appver="${uniVersionName}"/>
+</apps>
+</hbuilder>
+"""
+    }
+}
+
+android {
+    sourceSets {
+        main {
+            assets.srcDir(generatedUniAssetsDir)
+        }
+    }
+    compileSdkVersion 35
+    buildToolsVersion '35.0.0'
+    namespace 'com.uniapp.test2'
+    defaultConfig {
+        applicationId "com.uniapp.test2"
+        minSdkVersion 21
+        targetSdkVersion 33
+        versionCode uniVersionCode
+        versionName uniVersionName
+        multiDexEnabled true
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_1_8
+            targetCompatibility JavaVersion.VERSION_1_8
+        }
+    }
+    signingConfigs {
+        config {
+            keyAlias uniAppId
+            keyPassword keyPass
+            storeFile file('build.jks')
+            storePassword storePass
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.config
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        release {
+            signingConfig signingConfigs.config
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    aaptOptions {
+        additionalParameters '--auto-add-overlay'
+        ignoreAssetsPattern "!.svn:!.git:.*:!CVS:!thumbs.db:!picasa.ini:!*.scc:*~"
+    }
+
+    applicationVariants.configureEach { variant ->
+        variant.outputs.configureEach { output ->
+            output.outputFileName = "uniapp-test2.apk"
+        }
+    }
+}
+
+preBuild.dependsOn(tasks.named("generateDcloudControl"))
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.aar', '*.jar'], exclude: [])
+    implementation 'androidx.appcompat:appcompat:1.1.0'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.0.0'
+    implementation 'androidx.core:core:1.1.0'
+    implementation "androidx.fragment:fragment:1.1.0"
+    implementation 'androidx.recyclerview:recyclerview:1.1.0'
+    implementation 'com.facebook.fresco:fresco:2.5.0'
+    implementation "com.facebook.fresco:animated-gif:2.5.0"
+    implementation 'com.github.bumptech.glide:glide:4.9.0'
+    implementation 'com.alibaba:fastjson:1.2.83'
+    implementation 'androidx.webkit:webkit:1.5.0'
+}
+
